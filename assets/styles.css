@@ -800,3 +800,8 @@ img{max-width:100%}
  .header__logo img{height:64px !important;width:auto !important}
 }
 @media(max-width:900px){.header__nav.header__nav--open{display:block !important}}
+/* Mobile: nunca esconder conteúdo */
+@media(max-width:900px){
+ main > section:not(.hero):not(.diff-strip),
+ .diff-strip__card,.services__card,.differentials__card,.portfolio__card,.reveal{opacity:1 !important;transform:none !important}
+}
