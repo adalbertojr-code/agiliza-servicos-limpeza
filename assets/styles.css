@@ -788,3 +788,15 @@ img{max-width:100%}
 .whatsapp-fab{box-shadow:0 10px 24px rgba(0,0,0,.22) !important}
 .whatsapp-fab,.whatsapp-fab:hover{box-shadow:none !important}
 .back-to-top{bottom:96px !important;right:30px !important;box-shadow:none !important}
+/* Menu mobile */
+@media(max-width:900px){
+ .header__container{display:flex !important;align-items:center;justify-content:space-between;padding:10px 18px !important}
+ .header__nav{position:absolute;top:100%;left:0;right:0;background:#EAF4F3;padding:14px 22px;display:none !important;box-shadow:0 14px 30px rgba(4,42,54,.14)}
+ .header__nav.open,.header__nav.active{display:block !important}
+ .header__list{flex-direction:column !important;gap:12px !important}
+ .header__cta{display:none !important}
+ .header__hamburger{display:flex !important;flex-direction:column;gap:5px;background:none;border:0;cursor:pointer;padding:8px}
+ .header__hamburger-line{width:26px;height:3px;background:#073B4C;border-radius:2px;display:block}
+ .header__logo img{height:64px !important;width:auto !important}
+}
+@media(max-width:900px){.header__nav.header__nav--open{display:block !important}}

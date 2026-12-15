@@ -108,12 +108,11 @@
     if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showError('email', 'Informe um e-mail válido.'); ok = false; }
     if (!message) { showError('message', 'Descreva sua necessidade.'); ok = false; }
     if (!ok) return;
-    if (submitBtn) { submitBtn.textContent = 'Enviando...'; submitBtn.disabled = true; }
-    setTimeout(function () {
-      alert('Formulário enviado! (Configure o endpoint real em assets/app.js)');
-      if (submitBtn) { submitBtn.textContent = 'Enviar'; submitBtn.disabled = false; }
-      form.reset();
-    }, 800);
+    const companyEl = form.querySelector('#company');
+    const company = companyEl ? companyEl.value.trim() : '';
+    const text = 'Olá! Meu nome é ' + name + (company ? ', da empresa ' + company : '') + '. Telefone: ' + phone + '. E-mail: ' + email + '. ' + message;
+    window.open('https://wa.me/5547996058971?text=' + encodeURIComponent(text), '_blank');
+    form.reset();
   });
 })();
 
