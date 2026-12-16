@@ -805,3 +805,5 @@ img{max-width:100%}
  main > section:not(.hero):not(.diff-strip),
  .diff-strip__card,.services__card,.differentials__card,.portfolio__card,.reveal{opacity:1 !important;transform:none !important}
 }
+/* Header fixo discreto no mobile */
+@media(max-width:900px){.header{position:sticky !important;top:0;z-index:200;box-shadow:0 4px 18px rgba(4,42,54,.10)}}
