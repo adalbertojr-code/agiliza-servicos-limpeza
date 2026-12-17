@@ -998,3 +998,12 @@ img{max-width:100%}
 @media(max-width:640px){
  .footer--novo .footer__column:nth-child(2){padding-right:40px}
 }
+
+/* Lightbox: X centralizado no círculo (2026-12-17)
+   Antes o botão tinha 32px com fonte de 2rem (32px) e sem centralização,
+   então o símbolo transbordava do círculo. Agora o círculo tem 44px
+   (toque adequado) e o X é centralizado com flex, igual às setas. */
+.portfolio__lightbox-close{width:44px;height:44px;display:flex;align-items:center;justify-content:center;font-size:1.35rem;line-height:1;padding:0;background:rgba(7,59,76,.65);cursor:pointer;transition:background .2s ease}
+.portfolio__lightbox-close:hover{background:rgba(14,124,134,.95)}
+.portfolio__lightbox-close:focus-visible{outline:3px solid #20B8BE;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.portfolio__lightbox-close{transition:none}}
