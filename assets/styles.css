@@ -993,3 +993,8 @@ img{max-width:100%}
  .footer--novo .footer__bottom p.footer__legal{flex-wrap:wrap;justify-content:center;gap:3px 10px;max-width:240px;margin-right:28px;font-size:.72rem;line-height:1.35}
  .footer--novo .footer__legal a{padding:3px 0}
 }
+
+/* Rodapé mobile v3: navegação com respiro da margem direita (2026-12-17) */
+@media(max-width:640px){
+ .footer--novo .footer__column:nth-child(2){padding-right:40px}
+}
