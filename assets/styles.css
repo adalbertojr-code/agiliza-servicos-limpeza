@@ -851,3 +851,113 @@ img{max-width:100%}
 .header__list{gap:22px}
 .header__link{white-space:nowrap}
 @media(max-width:1180px) and (min-width:901px){.header__container{padding:0 20px;gap:14px}.header__logo{width:190px}.header__list{gap:13px}.header__nav a,.header nav a{font-size:.73rem;letter-spacing:.01em}.header__cta{padding:10px 13px;white-space:nowrap;font-size:.82rem}}
+
+/* Ajustes do cliente (2026-12-17): logo com destaque, diferenciais sem "Equipe própria" */
+/* Cabeçalho mais alto e logo guiada pela altura, sem zoom que corta a arte */
+.header{min-height:112px}
+.header__container{min-height:112px}
+.header__logo{width:auto;height:102px;overflow:visible}
+.header__logo img{width:auto;height:102px;max-width:300px;object-fit:contain;object-position:left center;transform:none;margin-left:0}
+.header--scrolled{min-height:96px}
+.header--scrolled .header__container{min-height:96px}
+.header--scrolled .header__logo{width:auto;height:88px}
+.header--scrolled .header__logo img{height:88px;transform:none}
+@media(max-width:1180px) and (min-width:901px){
+ .header{min-height:100px}
+ .header__container{min-height:100px}
+ .header__logo{height:90px}
+ .header__logo img{height:90px;max-width:220px}
+}
+/* Faixa de diferenciais com 3 cards: centralizada, sem buraco */
+.diff-strip__grid{grid-template-columns:repeat(3,1fr);max-width:1180px;margin:0 auto}
+@media(max-width:768px){
+ .diff-strip__grid{grid-template-columns:1fr 1fr}
+ .diff-strip__card:last-child{grid-column:1/-1;width:calc(50% - 8px);justify-self:center}
+}
+@media(max-width:560px){
+ .diff-strip__grid{grid-template-columns:1fr;max-width:460px}
+ .diff-strip__card:last-child{width:100%}
+}
+/* Mobile: logo maior ao lado do hambúrguer, sem apertar */
+@media(max-width:900px){
+ .header{min-height:96px}
+ .header__container{min-height:96px;padding:6px 18px !important}
+ .header__logo{width:auto;height:84px}
+ .header__logo img{width:auto !important;height:84px !important;max-width:230px;transform:none;margin-left:0}
+ .header--scrolled{min-height:88px}
+ .header--scrolled .header__container{min-height:88px}
+ .header--scrolled .header__logo{height:76px}
+ .header--scrolled .header__logo img{height:76px !important;transform:none}
+}
+
+/* Carrossel de fotos por empreendimento (2026-12-17) */
+.portfolio__carousel{position:relative}
+.portfolio__track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.portfolio__track::-webkit-scrollbar{display:none}
+.portfolio__track:focus-visible{outline:3px solid #20B8BE;outline-offset:-3px}
+.portfolio__track img{flex:0 0 100%;width:100%;height:260px;object-fit:cover;scroll-snap-align:start;scroll-snap-stop:always}
+.portfolio__arrow{position:absolute;top:130px;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;border:none;background:rgba(7,59,76,.55);color:#fff;font-size:1.35rem;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .2s ease,background .2s ease;z-index:2}
+.portfolio__arrow[hidden]{display:none}
+.portfolio__arrow--prev{left:8px}
+.portfolio__arrow--next{right:8px}
+.portfolio__carousel:hover .portfolio__arrow,.portfolio__carousel:focus-within .portfolio__arrow{opacity:1}
+.portfolio__arrow:hover{background:rgba(14,124,134,.9)}
+.portfolio__arrow:focus-visible{opacity:1;outline:3px solid #20B8BE;outline-offset:2px}
+@media(hover:none){.portfolio__arrow{opacity:.85}}
+.portfolio__counter{position:absolute;top:8px;right:8px;background:rgba(7,59,76,.62);color:#fff;font-size:.72rem;font-weight:600;padding:2px 8px;border-radius:999px;z-index:2;pointer-events:none}
+.portfolio__dots{position:absolute;left:0;right:0;bottom:8px;display:flex;justify-content:center;gap:6px;z-index:2}
+.portfolio__dots[hidden]{display:none}
+.portfolio__dot{width:8px;height:8px;border-radius:50%;border:none;padding:0;background:rgba(255,255,255,.55);box-shadow:0 1px 4px rgba(7,59,76,.45);cursor:pointer;transition:background .2s ease,transform .2s ease}
+.portfolio__dot--active{background:#fff;transform:scale(1.3)}
+.portfolio__dot:focus-visible{outline:3px solid #20B8BE;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.portfolio__arrow,.portfolio__dot{transition:none}}
+
+/* Cards de clientes todos do mesmo tamanho (2026-12-17) */
+.portfolio__grid{grid-auto-rows:1fr;align-items:stretch}
+.portfolio__card{display:flex;flex-direction:column;height:100%}
+.portfolio__card>img,.portfolio__track img{width:100%;height:260px;object-fit:cover;display:block}
+.portfolio__carousel{flex:0 0 auto}
+.portfolio__info{flex:1 1 auto;display:flex;flex-direction:column}
+.portfolio__name{line-height:1.25;min-height:2.5em}
+
+/* Logo recortada sem margens transparentes + lightbox com navegação (2026-12-17) */
+/* O arquivo da logo foi recortado (290x229, arte ocupa ~96% da altura),
+   então a altura abaixo é praticamente o tamanho visível da arte. */
+.header__logo{height:102px}
+.header__logo img{height:102px;width:auto;max-width:300px;object-fit:contain;transform:none;margin-left:0}
+.header--scrolled .header__logo{height:88px}
+.header--scrolled .header__logo img{height:88px;transform:none}
+@media(max-width:1180px) and (min-width:901px){
+ .header__logo{height:90px}
+ .header__logo img{height:90px;max-width:220px}
+}
+@media(max-width:900px){
+ .header__logo{height:84px}
+ .header__logo img{height:84px !important;width:auto !important;max-width:230px;transform:none;margin-left:0}
+ .header--scrolled .header__logo{height:76px}
+ .header--scrolled .header__logo img{height:76px !important;transform:none}
+}
+/* Rodapé: logo inteira, sem corte (o recorte novo dispensa o zoom antigo) */
+.footer--novo .footer__brand img{width:150px !important;height:auto !important;max-width:100%;object-fit:contain;transform:none !important}
+
+/* Lightbox: setas anterior/próxima e contador */
+.portfolio__lightbox img{max-width:min(84vw,1100px)}
+.portfolio__lightbox-nav{position:absolute;top:50%;transform:translateY(-50%);width:52px;height:52px;border-radius:50%;border:none;background:rgba(7,59,76,.65);color:#fff;font-size:2rem;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:1001;padding:0 0 4px;transition:background .2s ease}
+.portfolio__lightbox-nav:hover{background:rgba(14,124,134,.95)}
+.portfolio__lightbox-nav:focus-visible{outline:3px solid #20B8BE;outline-offset:2px}
+.portfolio__lightbox-prev{left:22px}
+.portfolio__lightbox-next{right:22px}
+.portfolio__lightbox-nav[hidden],.portfolio__lightbox-counter[hidden]{display:none}
+.portfolio__lightbox-counter{margin:0;color:rgba(255,255,255,.85);font-size:.95rem;font-weight:600;letter-spacing:.04em}
+@media(max-width:640px){
+ .portfolio__lightbox{padding:16px}
+ .portfolio__lightbox img{max-width:94vw;max-height:74vh}
+ .portfolio__lightbox-nav{width:44px;height:44px;font-size:1.7rem;background:rgba(7,59,76,.75)}
+ .portfolio__lightbox-prev{left:8px}
+ .portfolio__lightbox-next{right:8px}
+ .portfolio__lightbox-close{top:12px;right:12px}
+}
+@media(prefers-reduced-motion:reduce){.portfolio__lightbox-nav{transition:none}}
+
+/* Rodapé: Instagram centralizado sob a logo, com respiro (2026-12-17) */
+.footer--novo .footer__instagram{align-self:flex-start;width:150px;max-width:100%;justify-content:center;margin:16px 0 0;padding:4px 0}

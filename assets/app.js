@@ -55,30 +55,96 @@
   btn.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
 })();
 
-// Portfolio lightbox
+// Portfolio lightbox (com setas, contador, teclado e swipe para trocar de foto)
 (function () {
   const lightbox = document.createElement('div');
   lightbox.className = 'portfolio__lightbox';
-  lightbox.innerHTML = '<button class="portfolio__lightbox-close" aria-label="Fechar">✕</button><img src="" alt="" /><p class="portfolio__lightbox-caption"></p>';
+  lightbox.setAttribute('role', 'dialog');
+  lightbox.setAttribute('aria-modal', 'true');
+  lightbox.setAttribute('aria-label', 'Foto ampliada do empreendimento');
+  lightbox.innerHTML =
+    '<button type="button" class="portfolio__lightbox-close" aria-label="Fechar">✕</button>' +
+    '<button type="button" class="portfolio__lightbox-nav portfolio__lightbox-prev" aria-label="Foto anterior" hidden>&#8249;</button>' +
+    '<img src="" alt="" />' +
+    '<button type="button" class="portfolio__lightbox-nav portfolio__lightbox-next" aria-label="Próxima foto" hidden>&#8250;</button>' +
+    '<p class="portfolio__lightbox-caption"></p>' +
+    '<p class="portfolio__lightbox-counter" aria-hidden="true" hidden></p>';
   document.body.appendChild(lightbox);
   const lbImg = lightbox.querySelector('img');
-  const lbCaption = lightbox.querySelector('p');
-  const closeBtn = lightbox.querySelector('button');
-  function close() { lightbox.classList.remove('active'); }
-  closeBtn.addEventListener('click', close);
-  lightbox.addEventListener('click', function (e) { if (e.target === lightbox) close(); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+  const lbCaption = lightbox.querySelector('.portfolio__lightbox-caption');
+  const lbCounter = lightbox.querySelector('.portfolio__lightbox-counter');
+  const closeBtn = lightbox.querySelector('.portfolio__lightbox-close');
+  const prevBtn = lightbox.querySelector('.portfolio__lightbox-prev');
+  const nextBtn = lightbox.querySelector('.portfolio__lightbox-next');
 
-  document.querySelectorAll('.portfolio__card img').forEach(function (img) {
-    const card = img.closest('.portfolio__card');
-    if (!card) return;
+  let photos = [];
+  let index = 0;
+
+  function show(i) {
+    if (!photos.length) return;
+    index = ((i % photos.length) + photos.length) % photos.length;
+    lbImg.src = photos[index].src;
+    lbImg.alt = photos[index].alt;
+    lbCounter.textContent = (index + 1) + '/' + photos.length;
+    // Pré-carrega as vizinhas para a troca ser imediata
+    [index + 1, index - 1].forEach(function (n) {
+      const p = photos[((n % photos.length) + photos.length) % photos.length];
+      if (p) { const pre = new Image(); pre.src = p.src; }
+    });
+  }
+  function next() { show(index + 1); }
+  function prev() { show(index - 1); }
+  function close() { lightbox.classList.remove('active'); }
+
+  closeBtn.addEventListener('click', close);
+  prevBtn.addEventListener('click', prev);
+  nextBtn.addEventListener('click', next);
+  lightbox.addEventListener('click', function (e) { if (e.target === lightbox) close(); });
+  document.addEventListener('keydown', function (e) {
+    if (!lightbox.classList.contains('active')) return;
+    if (e.key === 'Escape') close();
+    else if (e.key === 'ArrowRight' && photos.length > 1) next();
+    else if (e.key === 'ArrowLeft' && photos.length > 1) prev();
+  });
+  // Swipe no celular: deslizar para a esquerda avança, para a direita volta
+  let touchX = null;
+  lightbox.addEventListener('touchstart', function (e) {
+    touchX = e.changedTouches[0].clientX;
+  }, { passive: true });
+  lightbox.addEventListener('touchend', function (e) {
+    if (touchX === null || photos.length < 2) return;
+    const dx = e.changedTouches[0].clientX - touchX;
+    touchX = null;
+    if (Math.abs(dx) < 40) return;
+    if (dx < 0) next(); else prev();
+  }, { passive: true });
+
+  document.querySelectorAll('.portfolio__card').forEach(function (card) {
     card.style.cursor = 'pointer';
-    card.addEventListener('click', function () {
-      lbImg.src = img.src;
-      lbImg.alt = img.alt;
+    card.addEventListener('click', function (e) {
+      // Setas e pontinhos do carrossel não abrem o lightbox
+      if (e.target.closest('.portfolio__arrow, .portfolio__dot')) return;
+      // Fotos do empreendimento, na mesma ordem do carrossel do card
+      const track = card.querySelector('.portfolio__track');
+      const imgs = track ? Array.prototype.slice.call(track.querySelectorAll('img'))
+                         : Array.prototype.slice.call(card.querySelectorAll('img')).slice(0, 1);
+      if (!imgs.length) return;
+      photos = imgs.map(function (img) { return { src: img.src, alt: img.alt }; });
+      // Abre na foto atual do carrossel (ou na capa, nos cards sem carrossel)
+      let start = 0;
+      if (track && track.clientWidth > 0) {
+        start = Math.max(0, Math.min(Math.round(track.scrollLeft / track.clientWidth), imgs.length - 1));
+      }
       const nameEl = card.querySelector('.portfolio__name');
       lbCaption.textContent = nameEl ? nameEl.textContent : '';
+      // Setas e contador só aparecem quando há mais de uma foto
+      const many = photos.length > 1;
+      prevBtn.hidden = !many;
+      nextBtn.hidden = !many;
+      lbCounter.hidden = !many;
+      show(start);
       lightbox.classList.add('active');
+      closeBtn.focus();
     });
   });
 })();
@@ -306,4 +372,72 @@
   controls.hidden = false;
   buildDots();
   startAutoplay();
+})();
+
+// Carrosséis de fotos por empreendimento (setas, pontinhos e contador; sem autoplay, a capa original fica como primeira foto)
+(function () {
+  var carousels = document.querySelectorAll('.portfolio__carousel');
+  if (!carousels.length) return;
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  carousels.forEach(function (carousel, carouselIndex) {
+    var track = carousel.querySelector('.portfolio__track');
+    var prevBtn = carousel.querySelector('.portfolio__arrow--prev');
+    var nextBtn = carousel.querySelector('.portfolio__arrow--next');
+    var dotsBox = carousel.querySelector('.portfolio__dots');
+    var counter = carousel.querySelector('.portfolio__counter');
+    var slides = track ? track.querySelectorAll('img') : [];
+    if (!track || slides.length < 2) return;
+
+    var index = 0;
+
+    function sync() {
+      if (counter) counter.textContent = (index + 1) + '/' + slides.length;
+      var dots = dotsBox ? dotsBox.children : [];
+      for (var i = 0; i < dots.length; i++) {
+        dots[i].classList.toggle('portfolio__dot--active', i === index);
+        if (i === index) dots[i].setAttribute('aria-current', 'true');
+        else dots[i].removeAttribute('aria-current');
+      }
+    }
+    function goTo(i) {
+      index = ((i % slides.length) + slides.length) % slides.length;
+      track.scrollTo({ left: index * track.clientWidth, behavior: reduced ? 'auto' : 'smooth' });
+      sync();
+    }
+    function next() { goTo(index + 1); }
+    function prev() { goTo(index - 1); }
+
+    if (dotsBox) {
+      for (var i = 0; i < slides.length; i++) {
+        (function (n) {
+          var dot = document.createElement('button');
+          dot.type = 'button';
+          dot.className = 'portfolio__dot';
+          dot.setAttribute('aria-label', 'Ir para a foto ' + (n + 1) + ' de ' + slides.length);
+          dot.addEventListener('click', function () { goTo(n); });
+          dotsBox.appendChild(dot);
+        })(i);
+      }
+      dotsBox.hidden = false;
+    }
+    if (prevBtn) { prevBtn.hidden = false; prevBtn.addEventListener('click', function () { prev(); }); }
+    if (nextBtn) { nextBtn.hidden = false; nextBtn.addEventListener('click', function () { next(); }); }
+
+    var ticking = false;
+    track.addEventListener('scroll', function () {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(function () {
+        ticking = false;
+        if (track.clientWidth > 0) {
+          var current = Math.round(track.scrollLeft / track.clientWidth);
+          current = Math.max(0, Math.min(current, slides.length - 1));
+          if (current !== index) { index = current; sync(); }
+        }
+      });
+    }, { passive: true });
+
+    sync();
+  });
 })();
