@@ -807,3 +807,47 @@ img{max-width:100%}
 }
 /* Header fixo discreto no mobile */
 @media(max-width:900px){.header{position:sticky !important;top:0;z-index:200;box-shadow:0 4px 18px rgba(4,42,54,.10)}}
+
+/* Depoimentos — Quem confia, recomenda (2026-12-17) */
+.testimonials{background:linear-gradient(180deg,#F4F7F8,#fff);padding:72px 0 64px}
+.testimonials__eyebrow{text-align:center;letter-spacing:.18em;font-size:.8rem;font-weight:700;color:#0E7C86;text-transform:uppercase;margin-bottom:8px}
+.testimonials .section-title{margin-bottom:12px}
+.testimonials__subtitle{margin-bottom:36px}
+/* Carrossel de depoimentos: rolagem nativa com snap como base (funciona sem JS) */
+.testimonials__carousel{max-width:100%}
+.testimonials__track{display:flex;gap:24px;list-style:none;margin:0;padding:6px 4px 18px;align-items:stretch;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.testimonials__track::-webkit-scrollbar{display:none}
+.testimonials__track:focus-visible{outline:3px solid #20B8BE;outline-offset:4px;border-radius:12px}
+.testimonials__track .testimonials__card{flex:0 0 calc((100% - 48px)/3);scroll-snap-align:start}
+.testimonials__controls{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:6px}
+.testimonials__controls[hidden]{display:none}
+.testimonials__arrow{width:44px;height:44px;border-radius:50%;border:2px solid #0E7C86;background:#fff;color:#087F8C;font-size:1.7rem;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s ease,color .2s ease,transform .2s ease}
+.testimonials__arrow:hover{background:#0E7C86;color:#fff;transform:translateY(-2px)}
+.testimonials__arrow:focus-visible,.testimonials__dot:focus-visible{outline:3px solid #20B8BE;outline-offset:3px}
+.testimonials__dots{display:flex;gap:9px;align-items:center}
+.testimonials__dot{width:11px;height:11px;border-radius:50%;border:none;padding:0;background:rgba(7,59,76,.22);cursor:pointer;transition:background .2s ease,transform .2s ease}
+.testimonials__dot:hover{background:rgba(14,124,134,.55)}
+.testimonials__dot--active{background:#0E7C86;transform:scale(1.25)}
+.testimonials__card{position:relative;display:flex;flex-direction:column;background:#fff;border:1px solid rgba(7,59,76,.08);border-top:4px solid #20B8BE;border-radius:16px;padding:28px;box-shadow:0 4px 16px rgba(7,59,76,.10);transition:transform .25s ease,box-shadow .25s ease;min-width:0}
+.testimonials__card:hover{transform:translateY(-4px);box-shadow:0 8px 32px rgba(7,59,76,.16)}
+.testimonials__card--featured{background:linear-gradient(180deg,#EFF9F8,#fff);border-top-color:#087F8C}
+.testimonials__quote{font-family:Georgia,serif;font-size:3rem;line-height:.55;color:#20B8BE;height:26px}
+.testimonials__stars{color:#F5B301;font-size:1.05rem;letter-spacing:3px;line-height:1;margin:4px 0 14px}
+.testimonials__text{color:#546E7A;font-style:italic;font-size:.98rem;line-height:1.6;margin:0 0 22px;overflow-wrap:break-word}
+.testimonials__card--featured .testimonials__text{color:#3E5A66}
+.testimonials__author{display:flex;align-items:center;gap:12px;margin-top:auto;padding-top:16px;border-top:1px solid rgba(7,59,76,.08)}
+.testimonials__avatar{flex:0 0 auto;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#087F8C,#20B8BE);color:#fff;font-family:'Sora',sans-serif;font-weight:700;font-size:.95rem;letter-spacing:.02em}
+.testimonials__card:nth-child(3n+2) .testimonials__avatar{background:linear-gradient(145deg,#073B4C,#0E7C86)}
+.testimonials__card:nth-child(3n) .testimonials__avatar{background:linear-gradient(145deg,#20B8BE,#65C9C0)}
+.testimonials__author-info{display:flex;flex-direction:column;min-width:0}
+.testimonials__name{font-family:'Inter',system-ui,sans-serif !important;font-weight:700;color:#073B4C;line-height:1.3;overflow-wrap:break-word}
+.testimonials__role{font-size:.88rem;color:#546E7A;line-height:1.35}
+@media(max-width:1024px){.testimonials__track .testimonials__card{flex-basis:calc((100% - 24px)/2)}}
+@media(max-width:640px){.testimonials__track{gap:18px}.testimonials__track .testimonials__card{flex-basis:100%}.testimonials__card{padding:22px}.testimonials__text{font-size:.95rem;line-height:1.55}.testimonials__subtitle{margin-bottom:28px}.testimonials__arrow{width:42px;height:42px}}
+@media(max-width:900px){.testimonials,.testimonials__card{opacity:1 !important;transform:none !important}}
+@media(prefers-reduced-motion:reduce){.testimonials__card,.testimonials__arrow,.testimonials__dot{transition:none}.testimonials__card:hover,.testimonials__arrow:hover{transform:none}.testimonials__track{scroll-behavior:auto}}
+
+/* Menu com Depoimentos: espacamento minimo para caber sem quebrar linha */
+.header__list{gap:22px}
+.header__link{white-space:nowrap}
+@media(max-width:1180px) and (min-width:901px){.header__container{padding:0 20px;gap:14px}.header__logo{width:190px}.header__list{gap:13px}.header__nav a,.header nav a{font-size:.73rem;letter-spacing:.01em}.header__cta{padding:10px 13px;white-space:nowrap;font-size:.82rem}}
