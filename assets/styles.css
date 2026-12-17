@@ -984,3 +984,12 @@ img{max-width:100%}
  .footer--novo .footer__legal a{padding:2px 0}
  .footer--novo .footer__credit{margin:0}
 }
+
+/* Rodapé mobile v2: navegação à direita e links legais agrupados (2026-12-17) */
+@media(max-width:640px){
+ .footer--novo .footer__grid{grid-template-columns:112px auto !important;justify-content:space-between;column-gap:24px !important}
+ .footer--novo .footer__column:nth-child(2){justify-self:end;padding-right:2px}
+ .footer--novo .footer__bottom{gap:4px}
+ .footer--novo .footer__bottom p.footer__legal{flex-wrap:wrap;justify-content:center;gap:3px 10px;max-width:240px;margin-right:28px;font-size:.72rem;line-height:1.35}
+ .footer--novo .footer__legal a{padding:3px 0}
+}
