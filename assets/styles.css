@@ -961,3 +961,26 @@ img{max-width:100%}
 
 /* Rodapé: Instagram centralizado sob a logo, com respiro (2026-12-17) */
 .footer--novo .footer__instagram{align-self:flex-start;width:150px;max-width:100%;justify-content:center;margin:16px 0 0;padding:4px 0}
+
+/* Rodapé mobile compacto e organizado (2026-12-17) */
+@media(max-width:640px){
+ .footer--novo{padding:24px 0 76px !important;font-size:.9rem}
+ .footer--novo .container{width:calc(100% - 40px) !important;padding:0}
+ .footer--novo .footer__grid{grid-template-columns:124px 1fr !important;gap:18px 24px !important;margin-bottom:0 !important}
+ .footer--novo .footer__brand{align-items:flex-start}
+ .footer--novo .footer__brand img{width:112px !important}
+ .footer--novo .footer__instagram{width:112px;margin-top:8px;padding:2px 0}
+ .footer--novo h3{margin:0 0 8px !important;font-size:14px !important}
+ .footer--novo .footer__column ul.footer__nav{grid-template-columns:1fr !important;gap:5px !important}
+ .footer--novo .footer__nav a{font-size:.9rem;line-height:1.3;padding:1px 0}
+ .footer--novo .footer__column:nth-child(3){grid-column:1/-1;border-left:none;padding-left:0}
+ .footer--novo .footer__contact{font-size:.9rem;line-height:1.5}
+ .footer--novo .footer__contact li{margin-bottom:2px;overflow-wrap:anywhere}
+ .footer--novo .footer__cta{grid-column:1/-1;justify-self:stretch}
+ .footer--novo .footer__cta a{display:flex;justify-content:center;width:100%;padding:11px 18px;font-size:.95rem}
+ .footer--novo .footer__bottom{flex-direction:column;align-items:center;gap:5px;margin-top:18px;padding-top:14px;text-align:center}
+ .footer--novo .footer__bottom p{margin:0;font-size:.82rem;line-height:1.4}
+ .footer--novo .footer__legal{justify-content:center;gap:4px 16px;max-width:248px}
+ .footer--novo .footer__legal a{padding:2px 0}
+ .footer--novo .footer__credit{margin:0}
+}
