@@ -1007,3 +1007,14 @@ img{max-width:100%}
 .portfolio__lightbox-close:hover{background:rgba(14,124,134,.95)}
 .portfolio__lightbox-close:focus-visible{outline:3px solid #20B8BE;outline-offset:2px}
 @media(prefers-reduced-motion:reduce){.portfolio__lightbox-close{transition:none}}
+
+/* Logo nova Agiliza (2026-12-19): imagem vertical inteira, sem zoom/corte.
+   Substitui os scales antigos que ampliavam a logo anterior. */
+.header__logo{width:150px !important;height:96px !important;overflow:visible !important}
+.header__logo img{width:100% !important;height:100% !important;max-width:100% !important;object-fit:contain !important;object-position:left center !important;transform:none !important;margin-left:0 !important}
+.header--scrolled .header__logo{width:132px !important;height:84px !important}
+.footer--novo .footer__brand img{width:170px !important;height:auto !important;object-fit:contain !important;transform:none !important}
+@media(max-width:640px){
+ .header__logo{width:118px !important;height:76px !important}
+ .footer--novo .footer__brand img{width:118px !important}
+}
