@@ -1008,13 +1008,14 @@ img{max-width:100%}
 .portfolio__lightbox-close:focus-visible{outline:3px solid #20B8BE;outline-offset:2px}
 @media(prefers-reduced-motion:reduce){.portfolio__lightbox-close{transition:none}}
 
-/* Logo nova Agiliza (2026-12-19): imagem vertical inteira, sem zoom/corte.
-   Substitui os scales antigos que ampliavam a logo anterior. */
-.header__logo{width:150px !important;height:96px !important;overflow:visible !important}
-.header__logo img{width:100% !important;height:100% !important;max-width:100% !important;object-fit:contain !important;object-position:left center !important;transform:none !important;margin-left:0 !important}
-.header--scrolled .header__logo{width:132px !important;height:84px !important}
-.footer--novo .footer__brand img{width:170px !important;height:auto !important;object-fit:contain !important;transform:none !important}
-@media(max-width:640px){
- .header__logo{width:118px !important;height:76px !important}
- .footer--novo .footer__brand img{width:118px !important}
-}
+/* Instagram flutuante entre voltar ao topo e WhatsApp */
+.instagram-fab{position:fixed;bottom:96px;right:24px;width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);box-shadow:0 10px 24px rgba(0,0,0,.22);z-index:var(--z-fab);transition:transform var(--transition-base)}
+.instagram-fab:hover{transform:scale(1.08)}
+.back-to-top{bottom:168px!important}
+@media (max-width:480px){.instagram-fab{bottom:84px;right:16px;width:56px;height:56px}.back-to-top{bottom:152px!important;right:16px}}
+
+/* Flutuantes menores: topo, Instagram e WhatsApp */
+.whatsapp-fab,.instagram-fab{width:48px!important;height:48px!important;right:20px!important}
+.whatsapp-fab{bottom:20px!important}.instagram-fab{bottom:80px!important}
+.back-to-top{width:44px!important;height:44px!important;right:22px!important;bottom:140px!important}
+@media (max-width:480px){.whatsapp-fab,.instagram-fab{width:46px!important;height:46px!important;right:16px!important}.whatsapp-fab{bottom:16px!important}.instagram-fab{bottom:74px!important}.back-to-top{right:17px!important;bottom:132px!important}}
