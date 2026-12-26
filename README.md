@@ -1,5 +1,7 @@
 # Agiliza Serviços e Limpeza: Site Institucional
 
+![Tela inicial do site da Agiliza Serviços e Limpeza](https://s0.wp.com/mshots/v1/https%3A%2F%2Fagilizalimpeza.com.br%2F?w=1200)
+
 Site institucional da Agiliza Serviços e Limpeza, empresa de Bombinhas, SC, especializada em limpeza profissional, portaria, recepção e conservação para condomínios, hotéis, clínicas e empresas.
 
 **Site ao vivo:** https://agilizalimpeza.com.br/
